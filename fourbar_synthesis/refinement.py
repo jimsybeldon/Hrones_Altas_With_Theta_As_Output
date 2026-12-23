@@ -5,7 +5,10 @@ from fourbar_synthesis.trajectory import generate_trajectory
 def refine_candidate(input_len, A0, B0, C0, cp0, precision_pts):
     def residual(vars):
         A, B, C, cx, cy = vars
-        traj = generate_trajectory(input_len, A, B, C, np.array([cx, cy]))
+        traj = generate_trajectory(
+            np.array([0.0, 0.0]), np.array([C, 0.0]),
+            input_len, A, B, np.array([cx, cy])
+        )
         res = []
         for pt in precision_pts:
             d = np.linalg.norm(traj - pt, axis=1)

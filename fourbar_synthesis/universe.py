@@ -9,11 +9,11 @@ def evaluate_linkage(input_len, A, B, C, precision_pts):
         return None
 
     A_pt = np.array([0.0, 0.0])
-    D_pt = np.array([input_len, 0.0])
+    D_pt = np.array([C, 0.0])
 
     a = input_len
-    b = B
-    c = C
+    b = A
+    c = B
 
     coupler_pts = generate_coupler_grid(A)
     best = []

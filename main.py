@@ -12,6 +12,7 @@ import numpy as np
 from fourbar_synthesis.logging_config import setup_logging
 from fourbar_synthesis.universe import evaluate_linkage
 from fourbar_synthesis.refinement import refine_candidate
+from fourbar_synthesis.trajectory import generate_trajectory
 from fourbar_synthesis.visualization import plot_trajectory
 
 # If you kept INPUT_LEN in config.py inside the package:
@@ -52,11 +53,11 @@ def main():
             err, cp[0], cp[1]
         )
         params, cost = refine_candidate(INPUT_LEN, A, B, C, cp, precision_pts)
-        refined.append((cost, params, traj))
+        refined.append((cost, params))
 
     # --- Select best refined linkage ---
     refined.sort(key=lambda x: x[0])
-    best_cost, best_params, best_traj = refined[0]
+    best_cost, best_params = refined[0]
 
     A_opt, B_opt, C_opt, cx_opt, cy_opt = best_params
 
@@ -66,6 +67,10 @@ def main():
     )
 
     # --- Optional visualization of best trajectory ---
+    best_traj = generate_trajectory(
+        np.array([0.0, 0.0]), np.array([C_opt, 0.0]),
+        INPUT_LEN, A_opt, B_opt, np.array([cx_opt, cy_opt])
+    )
     plot_trajectory(best_traj, precision_pts, title="Best Refined Coupler Trajectory")
 
 
