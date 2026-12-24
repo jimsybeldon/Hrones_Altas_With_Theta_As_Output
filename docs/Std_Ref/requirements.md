@@ -12,6 +12,8 @@ This command lists every installed package and its exact version.
 
 ```bash
 pip freeze > requirements.txt
+
+python -m pip freeze > requirements.txt
 ```
 
 > **Use Case:** This is ideal for creating a snapshot of a working environment to ensure it can be perfectly recreated elsewhere. However, it can make the requirements file verbose as it includes packages that are dependencies of your main packages.
